@@ -1,0 +1,13 @@
+diff --git a/BUILD.bazel b/BUILD.bazel
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -258,4 +258,9 @@
+ bool_flag(
+     name = "enable_opentelemetry",
+     build_setting_default = False,
+ )
++
++alias(
++    name = "storage_client",
++    actual = ":storage",
++)

@@ -1,0 +1,13 @@
+diff --git a/rules/android_sdk_repository/empty.template.bzl b/rules/android_sdk_repository/empty.template.bzl
+--- a/rules/android_sdk_repository/empty.template.bzl
++++ b/rules/android_sdk_repository/empty.template.bzl
+@@ -77,4 +77,9 @@
+ filegroup(
+     name = "dx_jar_import",
+     srcs = [":error_message"],
+ )
++
++filegroup(
++    name = "core-for-system-modules-jar",
++    srcs = [":error_message"],
++)

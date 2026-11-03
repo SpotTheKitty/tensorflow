@@ -483,7 +483,6 @@ tf_cuda_cc_test(
         "//tensorflow/core/common_runtime:device",
         "//tensorflow/core/common_runtime:device_factory",
         "//tensorflow/core/framework:types_proto_cc",
-        "@com_google_googletest//:gtest_main",
         "@eigen_archive//:eigen3",
         "@llvm-project//llvm:Support",
         "@xla//xla/tsl/lib/core:status_test_util",
@@ -510,7 +509,6 @@ tf_cuda_cc_test(
         "//tensorflow/core:framework_types_hdr",
         "//tensorflow/core/common_runtime:device",
         "//tensorflow/core/common_runtime:device_factory",
-        "@com_google_googletest//:gtest_main",
     ],
 )
 
@@ -579,7 +577,6 @@ tf_cuda_cc_test(
         ":base_ops_test",
         "//tensorflow/core/common_runtime:device",
         "//tensorflow/core/common_runtime:device_factory",
-        "@com_google_googletest//:gtest_main",
     ],
 )
 

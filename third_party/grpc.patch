@@ -187,9 +187,10 @@ diff --git a/src/python/grpcio/grpc/_cython/_cygrpc/private_key_signing/BUILD.ba
 diff --git a/bazel/grpc_build_system.bzl b/bazel/grpc_build_system.bzl
 --- a/bazel/grpc_build_system.bzl
 +++ b/bazel/grpc_build_system.bzl
-@@ -187,9 +187,7 @@
+@@ -187,9 +187,8 @@
          testonly = testonly,
          linkopts = linkopts,
++        features = ["-layering_check"],
          includes = [
              include_prefix + "include",
 -            include_prefix + "src/core/ext/upb-gen",  # Once upb code-gen issue is resolved, remove this.

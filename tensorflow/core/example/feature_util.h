@@ -133,11 +133,6 @@ limitations under the License.
 #include "tensorflow/core/platform/protobuf.h"
 #include "tensorflow/core/platform/stringpiece.h"
 
-// Must come after the import for absl::string_view.
-#ifdef ABSL_HAVE_STD_STRING_VIEW
-#include <string_view>
-#endif
-
 namespace tensorflow {
 namespace internal {
 
@@ -233,24 +228,11 @@ inline constexpr bool kFeatureMapHasHeterogeneousLookup =
 // protobuf library (e.g. as lookup keys in `proto2::Map` or as elements addable
 // to a `proto2::RepeatedPtrField`) depending on the BUILD mode.
 //
-// NOTE: While the newest versions of `proto2::Map` support heterogenous lookup,
-// it does so through `std::string_view`. If the type is just an alias (as noted
-// by `ABSL_USES_STD_STRING_VIEW`) then nothing more needs to be done; however,
-// when the type is not an alias an explicit conversion to is necessary.
-//
 // NOTE: This conversion is only necessary until the migration for protobuf to
 // take a dependency on ABSL is complete.
 inline auto ProtoMapKey(absl::string_view str) {
   if constexpr (kFeatureMapHasHeterogeneousLookup) {
-#ifdef ABSL_USES_STD_STRING_VIEW
     return str;
-#else
-#ifdef ABSL_HAVE_STD_STRING_VIEW
-    return std::string_view(str.data(), str.size());
-#else
-    return std::string(str);
-#endif
-#endif
   } else {
     return std::string(str);
   }
